@@ -1,0 +1,49 @@
+{
+  "programs": [
+    {
+      "id": "graphic-design",
+      "name": "Graphic Design",
+      "icon": "bi-vector-pen",
+      "color": "#c8a227",
+      "description": "A rigorous two-year MFA program exploring the evolving role of design in contemporary culture. Students develop a critical visual language through studio practice, seminars, and collaboration.",
+      "duration": "2 years",
+      "seats": 12,
+      "highlights": ["Typography", "Branding", "Digital Media", "Publication Design"],
+      "url": "https://www.art.yale.edu/academics/graphic-design"
+    },
+    {
+      "id": "painting-printmaking",
+      "name": "Painting / Printmaking",
+      "icon": "bi-brush-fill",
+      "color": "#2a5f3e",
+      "description": "One of Yale's most storied programs, focused on developing an independent artistic practice across painting and printmaking. The two-year MFA emphasizes critical dialogue, studio research, and public critique.",
+      "duration": "2 years",
+      "seats": 20,
+      "highlights": ["Oil Painting", "Screen Printing", "Etching", "Artist Talks"],
+      "url": "https://www.art.yale.edu/academics/painting-printmaking"
+    },
+    {
+      "id": "photography",
+      "name": "Photography",
+      "icon": "bi-camera-fill",
+      "color": "#b03a2e",
+      "description": "A two-year program that examines photography as a fine art practice. Students engage with critical theory and expanded notions of lens-based media, from analog darkroom to digital and video work.",
+      "duration": "2 years",
+      "seats": 10,
+      "highlights": ["Analog Darkroom", "Digital Photography", "Video Art", "Critical Theory"],
+      "url": "https://www.art.yale.edu/academics/photography"
+    },
+    {
+      "id": "sculpture",
+      "name": "Sculpture",
+      "icon": "bi-boxes",
+      "color": "#5b3e9e",
+      "description": "The MFA in Sculpture at Yale supports artists working across three-dimensional and time-based media. The program emphasizes material experimentation, conceptual rigor, and professional development.",
+      "duration": "2 years",
+      "seats": 10,
+      "highlights": ["Fabrication", "Installation Art", "Performance", "New Media"],
+      "url": "https://www.art.yale.edu/academics/sculpture"
+    }
+  ],
+  "lastUpdated": "2026-05-01"
+}

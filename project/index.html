@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yale School of Art</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:#f5f3ee;--bg-card:#ffffff;--bg-alt:#ede9e0;--text:#1a1a1a;--muted:#6b6560;
+      --accent:#c8a227;--a2:#2a5f3e;--a3:#b03a2e;--border:rgba(0,0,0,.10);
+      --nav:#111110;--nav-t:#f5f3ee;--shadow:0 4px 28px rgba(0,0,0,.08);--r:12px;--fs:1rem;
+    }
+    [data-theme="dark"] {
+      --bg:#111110;--bg-card:#1c1c1a;--bg-alt:#242420;--text:#f0ede6;--muted:#9a9690;
+      --accent:#e6bc40;--a2:#4caf70;--a3:#e06050;--border:rgba(255,255,255,.08);
+      --nav:#0a0a09;--nav-t:#f0ede6;--shadow:0 4px 28px rgba(0,0,0,.4);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;font-size:var(--fs)}
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;transition:background .35s,color .35s;line-height:1.72;margin:0}
+    h1,h2,h3,h4,h5{font-family:'Playfair Display',serif;line-height:1.2}
+    a{color:var(--accent);text-decoration:none;transition:opacity .2s}
+    a:hover{opacity:.72}
+
+    /* A11y bar */
+    #a11y-bar{background:var(--nav);color:var(--nav-t);font-size:.78rem;padding:.38rem 1.5rem;display:flex;gap:.7rem;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+    #a11y-bar .lbl{opacity:.5;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;margin-right:.3rem}
+    #a11y-bar button{background:transparent;border:1px solid rgba(255,255,255,.2);color:inherit;border-radius:6px;padding:.22rem .6rem;font-size:.76rem;cursor:pointer;transition:background .2s,border-color .2s;font-family:'DM Mono',monospace}
+    #a11y-bar button:hover,#a11y-bar button.on{background:var(--accent);border-color:var(--accent);color:#111}
+
+    /* Navbar */
+    #topnav{background:var(--nav);position:sticky;top:0;z-index:1000;border-bottom:2px solid var(--accent);transition:background .35s}
+    .brand{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:900;color:var(--nav-t)!important;letter-spacing:.02em}
+    .brand em{color:var(--accent);font-style:normal}
+    .navbar-nav .nav-link{color:var(--nav-t)!important;font-size:.87rem;font-weight:500;letter-spacing:.03em;padding:.48rem .78rem!important;border-radius:6px;transition:background .2s,color .2s}
+    .navbar-nav .nav-link:hover{background:rgba(200,162,39,.15);color:var(--accent)!important}
+    .navbar-toggler{border-color:rgba(255,255,255,.28)}
+    .navbar-toggler-icon{filter:invert(1)}
+
+    /* Sun/Moon pill */
+    #theme-pill{display:flex;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:50px;overflow:hidden;padding:3px;gap:0}
+    #theme-pill button{background:transparent;border:none;cursor:pointer;border-radius:50px;padding:.28rem .6rem;display:flex;align-items:center;justify-content:center;transition:background .25s}
+    #theme-pill button svg{display:block;color:rgba(255,255,255,.55);transition:color .25s}
+    #theme-pill button.active{background:var(--accent)}
+    #theme-pill button.active svg{color:#111}
+
+    /* Skip */
+    .skip{position:absolute;top:-120px;left:1rem;background:var(--accent);color:#111;padding:.5rem 1rem;border-radius:6px;z-index:9999;font-weight:700;transition:top .2s}
+    .skip:focus{top:1rem}
+
+    /* Hero */
+    #hero{background:var(--nav);color:var(--nav-t);padding:5rem 0 4rem;position:relative;overflow:hidden}
+    #hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 85%,rgba(200,162,39,.16) 0%,transparent 55%),radial-gradient(ellipse at 85% 15%,rgba(42,95,62,.14) 0%,transparent 55%);pointer-events:none}
+    .hero-title{font-size:clamp(3rem,6.5vw,5.2rem);font-weight:900;line-height:.95;letter-spacing:-.025em}
+    .hero-title .y{color:var(--accent)}
+    .hero-sub{font-size:1.03rem;color:rgba(255,255,255,.68);max-width:560px;line-height:1.65}
+    .hero-badge{display:inline-block;background:var(--accent);color:#111;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.28rem .75rem;border-radius:4px;margin-bottom:1.4rem}
+    .hero-addr{font-size:.82rem;color:rgba(255,255,255,.42);font-family:'DM Mono',monospace;margin-top:1.8rem}
+    .btn-gold{background:var(--accent);color:#111;border:none;font-weight:700;border-radius:8px;padding:.68rem 1.4rem;transition:transform .18s,box-shadow .18s}
+    .btn-gold:hover{background:#d4aa30;color:#111;transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.28)}
+
+    /* Sections */
+    section{padding:4.5rem 0}
+    #happening{background:var(--bg)}
+    #bulletin{background:var(--bg-alt)}
+    #calendars{background:var(--bg)}
+    #about{background:var(--bg-alt)}
+    .stag{display:inline-block;font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:.18rem .56rem;margin-bottom:.75rem}
+    .stitle{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;margin-bottom:.35rem}
+    .sdiv{width:52px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:2rem}
+
+    /* Cards */
+    .card-c{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s;height:100%}
+    .card-c:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.13)}
+    .card-c .cb{padding:1.6rem}
+    .cicon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:.9rem;flex-shrink:0}
+    .ig{background:rgba(200,162,39,.14);color:var(--accent)}
+    .ig2{background:rgba(42,95,62,.14);color:var(--a2)}
+    .ig3{background:rgba(176,58,46,.14);color:var(--a3)}
+
+    /* Quick pills */
+    .qpill{display:inline-flex;align-items:center;gap:.4rem;background:var(--bg-alt);border:1px solid var(--border);border-radius:50px;padding:.4rem .9rem;font-size:.86rem;color:var(--text);margin:.25rem;transition:background .2s,color .2s,border-color .2s;font-weight:500}
+    .qpill:hover{background:var(--accent);border-color:var(--accent);color:#111}
+
+    /* Event accordion */
+    .ev-wrap{margin-bottom:.6rem}
+    .ev-head{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.4rem;display:flex;gap:1.1rem;align-items:flex-start;cursor:pointer;transition:box-shadow .2s,border-color .2s;user-select:none}
+    .ev-head:hover{box-shadow:var(--shadow);border-color:var(--accent)}
+    .ev-head.open{border-bottom-left-radius:0;border-bottom-right-radius:0;border-color:var(--accent);border-bottom-color:transparent}
+    .ev-date{min-width:50px;text-align:center;background:var(--accent);color:#111;border-radius:8px;padding:.45rem .3rem;font-family:'Playfair Display',serif;font-weight:700;line-height:1.1;flex-shrink:0}
+    .ev-date .day{font-size:1.35rem}
+    .ev-date .mo{font-size:.65rem;text-transform:uppercase;letter-spacing:.05em}
+    .ev-info{flex:1}
+    .ev-info h6{font-size:.93rem;font-weight:700;margin:0 0 .18rem}
+    .ev-info .meta{color:var(--muted);font-size:.78rem;display:flex;flex-wrap:wrap;gap:.4rem .8rem}
+    .ev-chevron{margin-left:auto;color:var(--muted);font-size:.85rem;transition:transform .25s;flex-shrink:0;align-self:center}
+    .ev-head.open .ev-chevron{transform:rotate(180deg);color:var(--accent)}
+    .ev-body{background:var(--bg-card);border:1px solid var(--accent);border-top:none;border-bottom-left-radius:var(--r);border-bottom-right-radius:var(--r);padding:1.2rem 1.5rem;display:none;font-size:.88rem;color:var(--text)}
+    .ev-body.show{display:block}
+    .ev-body p{color:var(--muted);margin-bottom:.8rem;line-height:1.65}
+    .ev-sub{font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:.9rem 0 .3rem}
+    .ev-body ul{padding-left:1.2rem;color:var(--muted)}
+    .ev-body ul li{margin-bottom:.25rem}
+    .artist-list{font-size:.82rem;font-style:italic;color:var(--muted)}
+    .date-green{background:var(--a2)!important;color:#fff!important}
+    .date-dark{background:var(--bg-alt)!important;color:var(--text)!important}
+    .date-red{background:var(--a3)!important;color:#fff!important}
+
+    /* Bulletin */
+    .bcard{background:var(--bg-card);border-left:4px solid var(--accent);border-radius:var(--r);padding:1.5rem 1.7rem;box-shadow:var(--shadow);height:100%}
+    .bcard.g{border-left-color:var(--a2)}
+    .bcard.r{border-left-color:var(--a3)}
+    .bcard h5{font-size:.96rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.55rem}
+    .bcard p{font-size:.88rem;color:var(--muted)}
+
+    /* Wiki notice */
+    .wiki-n{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--a3);border-radius:var(--r);padding:1.1rem 1.4rem;font-size:.84rem;color:var(--muted)}
+    .wiki-n strong{color:var(--text)}
+
+    /* Cal cards */
+    .cal-c{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem;box-shadow:var(--shadow);height:100%;transition:transform .2s}
+    .cal-c:hover{transform:translateY(-3px)}
+    .cal-dot{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:.45rem}
+    .cal-c h6{font-weight:700;font-size:.93rem;margin-bottom:.35rem}
+    .cal-c p{font-size:.83rem;color:var(--muted);margin-bottom:.75rem}
+
+    /* Newsletter */
+    .nl-banner{background:linear-gradient(135deg,var(--a2) 0%,#142e1d 100%);border-radius:var(--r);padding:2.3rem;color:#fff}
+    .nl-banner h4{font-family:'Playfair Display',serif;font-size:1.55rem}
+    .nl-box{background:rgba(255,255,255,.1);border-radius:8px;padding:.9rem 1.1rem}
+    .nl-box strong{font-size:.88rem}
+    .nl-box p{font-size:.8rem;opacity:.8;margin:.25rem 0 0}
+
+    /* Footer */
+    footer{background:var(--nav);color:var(--nav-t);padding:3.5rem 0 1.4rem}
+    .fbrand{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:900;color:var(--nav-t)}
+    .fbrand em{color:var(--accent);font-style:normal}
+    footer p,footer small{color:rgba(255,255,255,.52);font-size:.84rem}
+    .flinks li{margin-bottom:.38rem}
+    .flinks a{color:rgba(255,255,255,.62);font-size:.86rem;transition:color .2s}
+    .flinks a:hover{color:var(--accent)}
+    .flinks h6{color:var(--accent);font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem}
+    .soc{display:inline-flex;align-items:center;justify-content:center;width:37px;height:37px;border:1px solid rgba(255,255,255,.18);border-radius:8px;color:rgba(255,255,255,.65);font-size:.95rem;transition:background .2s,border-color .2s,color .2s;margin-right:.35rem}
+    .soc:hover{background:var(--accent);border-color:var(--accent);color:#111}
+    .foot-bot{border-top:1px solid rgba(255,255,255,.07);margin-top:2.4rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.7rem}
+    .fcredit{color:var(--accent)!important;font-weight:700;font-size:.78rem}
+
+    /* Scroll top */
+    #up{position:fixed;bottom:2rem;right:2rem;width:42px;height:42px;background:var(--accent);border:none;border-radius:50%;color:#111;font-size:1.05rem;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.22);z-index:999;transition:transform .2s}
+    #up:hover{transform:translateY(-3px)}
+    #up.vis{display:flex}
+
+    /* A11y modes */
+    body.hc{--bg:#000;--bg-card:#111;--bg-alt:#0a0a0a;--text:#fff;--muted:#ccc;--border:rgba(255,255,255,.3);--accent:#ffe44d;--a2:#5dff9b;--a3:#ff7070}
+    body.hc a{text-decoration:underline}
+    /* Font size — applied on html so html{font-size:var(--fs)} picks them up */
+    html.tlg{--fs:1.12rem}
+    html.txl{--fs:1.26rem}
+    body.nomotion *,body.nomotion *::before,body.nomotion *::after{transition:none!important;animation:none!important}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+    @media(max-width:767px){section{padding:3rem 0}.hero-title{font-size:2.5rem}}
+  </style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- Accessibility bar -->
+<div id="a11y-bar" role="toolbar" aria-label="Accessibility options">
+  <span class="lbl">Accessibility</span>
+  <button id="bHC">High Contrast</button>
+  <button id="bLg">A+</button>
+  <button id="bXl">A++</button>
+  <button id="bRs">A</button>
+  <button id="bMo"><i class="bi bi-pause-circle"></i> No Motion</button>
+</div>
+
+<!-- Navbar -->
+<nav id="topnav" class="navbar navbar-expand-lg" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand brand" href="#hero"><em>Yale</em> School of Art</a>
+    <div class="d-flex align-items-center gap-2 ms-auto order-lg-last">
+      <!-- Sun / Moon pill -->
+      <div id="theme-pill" role="group" aria-label="Theme selector">
+        <button id="btnLight" class="active" aria-label="Light mode">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+        <button id="btnDark" aria-label="Dark mode">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+      <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-3 mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#happening">Happening</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bulletin">Bulletin Board</a></li>
+        <li class="nav-item"><a class="nav-link" href="#programs">MFA Programs</a></li>
+        <li class="nav-item"><a class="nav-link" href="#calendars">Calendars</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.art.yale.edu/about" target="_blank" rel="noopener">About School</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.art.yale.edu/news" target="_blank" rel="noopener">News</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.art.yale.edu/public-events" target="_blank" rel="noopener">Events</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero" aria-labelledby="htitle">
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="hero-badge">Graduate &amp; Professional School</span>
+        <h1 class="hero-title" id="htitle"><span class="y">Yale</span><br>School<br>of Art</h1>
+        <p class="hero-sub mt-3">One of Yale's Graduate &amp; Professional Schools, conferring MFA degrees in Graphic Design, Painting/Printmaking, Photography, and Sculpture — and offering undergraduate-level art courses to Yale College students.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="https://www.art.yale.edu/apply" class="btn btn-gold" target="_blank" rel="noopener">
+            <i class="bi bi-pencil-square me-2"></i>Apply Now
+          </a>
+        </div>
+        <p class="hero-addr mt-3"><i class="bi bi-geo-alt-fill me-1"></i>1156 Chapel Street, POB 208339 &mdash; New Haven, Connecticut 06520-8339</p>
+      </div>
+      <div class="col-lg-5">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="card-c p-3 text-center">
+              <i class="bi bi-brush-fill fs-2" style="color:var(--accent);"></i>
+              <div style="font-weight:700;font-size:1rem;margin-top:.5rem;color:var(--text);">4 MFA Programs</div>
+              <small style="color:var(--muted);font-size:.78rem;">Design &bull; Painting &bull; Photography &bull; Sculpture</small>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="card-c p-3 text-center">
+              <i class="bi bi-people-fill fs-2" style="color:var(--a2);"></i>
+              <div style="font-weight:700;font-size:1rem;margin-top:.5rem;color:var(--text);">Wiki Site</div>
+              <small style="color:var(--muted);font-size:.78rem;">Community-editable platform</small>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="card-c p-3">
+              <strong style="color:var(--accent);font-size:.78rem;font-family:'DM Mono',monospace;letter-spacing:.06em;">QUICK LINKS</strong>
+              <div class="mt-2 d-flex flex-wrap">
+                <a href="https://www.art.yale.edu/about/people/current-students" class="qpill" target="_blank"><i class="bi bi-person-lines-fill"></i>Students</a>
+                <a href="https://www.art.yale.edu/about/people/faculty-and-staff" class="qpill" target="_blank"><i class="bi bi-person-badge-fill"></i>Faculty</a>
+                <a href="https://www.art.yale.edu/courses" class="qpill" target="_blank"><i class="bi bi-journal-bookmark-fill"></i>Courses</a>
+                <a href="https://www.art.yale.edu/about/facilities" class="qpill" target="_blank"><i class="bi bi-building-fill"></i>Facilities</a>
+                <a href="https://www.art.yale.edu/opportunities" class="qpill" target="_blank"><i class="bi bi-star-fill"></i>Opportunities</a>
+                <a href="https://www.art.yale.edu/resources" class="qpill" target="_blank"><i class="bi bi-box-fill"></i>Resources</a>
+                <a href="https://www.art.yale.edu/sitemap" class="qpill" target="_blank"><i class="bi bi-diagram-3-fill"></i>Sitemap</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+
+  <!-- HAPPENING -->
+  <section id="happening" aria-labelledby="hap-t">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-8">
+          <span class="stag"><i class="bi bi-lightning-charge-fill me-1"></i>Live now</span>
+          <h2 class="stitle" id="hap-t">Happening at SoA</h2>
+          <div class="sdiv"></div>
+
+          <!-- Featured items -->
+          <div class="mb-4">
+            <div class="ev-wrap">
+              <div class="ev-head" data-target="feat1">
+                <div class="ev-date date-green" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                  <i class="bi bi-image-fill" style="font-size:1.1rem;"></i>
+                  <div class="mo">Spring</div>
+                </div>
+                <div class="ev-info">
+                  <h6>Spring 2026 Exhibitions + Schedule</h6>
+                  <div class="meta"><span><i class="bi bi-arrow-up-right-circle me-1"></i>art.yale.edu/exhibitions</span></div>
+                </div>
+                <i class="bi bi-chevron-down ev-chevron"></i>
+              </div>
+              <div class="ev-body" id="feat1">
+                <p>View the full Spring 2026 exhibition schedule, including all current and upcoming shows from Yale School of Art students, faculty, and alumni.</p>
+                <a href="https://www.art.yale.edu/exhibitions" class="btn btn-sm btn-gold" target="_blank">Open Exhibitions Page <i class="bi bi-arrow-up-right ms-1"></i></a>
+              </div>
+            </div>
+
+            <div class="ev-wrap">
+              <div class="ev-head" data-target="feat2">
+                <div class="ev-date date-dark" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                  <i class="bi bi-mic-fill" style="font-size:1.1rem;"></i>
+                  <div class="mo">2026</div>
+                </div>
+                <div class="ev-info">
+                  <h6>Spring 2026 Visiting Artist Lectures <span style="color:var(--a3);font-size:.72rem;font-weight:600;">[in progress]</span></h6>
+                  <div class="meta"><span><i class="bi bi-clock me-1"></i>Schedule being updated</span></div>
+                </div>
+                <i class="bi bi-chevron-down ev-chevron"></i>
+              </div>
+              <div class="ev-body" id="feat2">
+                <p>The Spring 2026 Visiting Artist Lecture series is currently in progress. Check back regularly for updated speaker and date information.</p>
+                <div class="d-flex gap-2 flex-wrap">
+                  <a href="https://www.art.yale.edu/news/visiting-artist-lectures/spring-2026" class="btn btn-sm btn-gold" target="_blank">Spring 2026 Schedule</a>
+                  <a href="https://www.art.yale.edu/news/events/visiting-artist-lectures" class="btn btn-sm" style="background:var(--bg-alt);color:var(--text);border-radius:8px;font-weight:600;" target="_blank">Archives</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h5 class="fw-bold mb-3" style="font-family:'Playfair Display',serif;font-size:1.1rem;">On the Calendar</h5>
+
+          <!-- Soft Landing -->
+          <div class="ev-wrap">
+            <div class="ev-head" data-target="ev1">
+              <div class="ev-date"><div class="day">30</div><div class="mo">Mar</div></div>
+              <div class="ev-info">
+                <h6>"Soft Landing" at 63 Audubon</h6>
+                <div class="meta">
+                  <span><i class="bi bi-geo-alt-fill me-1"></i>63 Audubon St.</span>
+                  <span><i class="bi bi-calendar-range me-1"></i>Mar 30 &ndash; May 6, 2026</span>
+                  <span><i class="bi bi-clock me-1"></i>Mon&ndash;Thu 2&ndash;6 PM</span>
+                </div>
+              </div>
+              <i class="bi bi-chevron-down ev-chevron"></i>
+            </div>
+            <div class="ev-body" id="ev1">
+              <p><em>Soft Landing</em> brings together artists working across painting, sculpture, photography, and textile-based practices to explore fabric as a site where comfort, memory, and history intertwine. From bedding and clothing to quilts and coverings, textiles exist in proximity to the body. Drawing from the legacy of Gee's Bend quilts, the exhibition situates contemporary practices within a lineage of textile-making as storytelling.</p>
+              <p>Here, fabric operates not only as material, but as metaphor: a surface that holds intimacy, carries cultural knowledge, and reflects personal and collective histories. Materials range from traditional cloth and thread to unconventional substrates such as plastic and Kevlar, expanding the language of textile beyond its expected forms. Rather than a passive backdrop, fabric emerges as an active material &mdash; one that protects, records, and transforms.</p>
+              <div class="ev-sub">Artists</div>
+              <p class="artist-list">Laura Capriles, Young Grace Cho, Alec Dai, Madeline Eldridge, Ana Espinal, Lauren Flaaen, Heather Hope Gendron, Grace Han, LEV, Inkpa Mani, Gabriella Mazza, Michelle Beaulieu Morgan, Nadine Nelson, Jeff Ostergren, Raymond Pinto, Alexzandria Robin, Margaret Roleke, Sok Song, Christl Stringer, Reggie Woolery, and Gee's Bend Quilt from the collection of Catherine Nelson.</p>
+              <div class="ev-sub">Selection Committee</div>
+              <p style="font-size:.83rem;color:var(--muted);">Jasmine Marshall MBA'26 &bull; Nico Okoro MA'11 &bull; Moshopefoluwa Olagunju MFA'27 &bull; Harmon Pardoe MBA'26 &bull; Jessica Smolinski MFA'01</p>
+              <div class="ev-sub">Curatorial Concept</div>
+              <p style="font-size:.83rem;color:var(--muted);">Moshopefoluwa Olagunju, Painting/Printmaking MFA '27 &bull; Exhibition identity design by Ron Tau, Graphic Design MFA '27.</p>
+              <div class="ev-sub">Exhibition Events</div>
+              <ul style="font-size:.84rem;">
+                <li><strong>March 30, 5&ndash;7 PM</strong> &mdash; Public Reception</li>
+                <li><strong>April 11 + 12, 12&ndash;6 PM</strong> &mdash; School of Art Open Studios (63 Audubon extended hours)</li>
+                <li><strong>April 16, 6&ndash;7 PM</strong> &mdash; Panel Discussion</li>
+                <li><strong>May 1, 5&ndash;6:30 PM</strong> &mdash; Weaving Workshop led by Kathleen Quaintance, Yale History of Art PhD</li>
+                <li><strong>May 6, 5&ndash;7 PM</strong> &mdash; Closing Reception + 63 Zine Launch</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Critiques end -->
+          <div class="ev-wrap">
+            <div class="ev-head" data-target="ev2">
+              <div class="ev-date date-dark"><div class="day">06</div><div class="mo">May</div></div>
+              <div class="ev-info">
+                <h6>Critiques and Examinations End &mdash; Summer Recess Begins</h6>
+                <div class="meta"><span><i class="bi bi-calendar-check me-1"></i>Wednesday, May 6</span><span><i class="bi bi-mortarboard me-1"></i>Academic milestone</span></div>
+              </div>
+              <i class="bi bi-chevron-down ev-chevron"></i>
+            </div>
+            <div class="ev-body" id="ev2">
+              <p>Wednesday, May 6 marks the official end of critiques and examinations for the 2025&ndash;26 academic year, and the beginning of summer recess for the Yale School of Art community.</p>
+            </div>
+          </div>
+
+          <!-- Commencement -->
+          <div class="ev-wrap">
+            <div class="ev-head" data-target="ev3">
+              <div class="ev-date"><div class="day">06</div><div class="mo">May</div></div>
+              <div class="ev-info">
+                <h6>Commencement Meeting &mdash; MFA Class of 2026</h6>
+                <div class="meta">
+                  <span><i class="bi bi-geo-alt-fill me-1"></i>1156 Chapel St., The Pool (Room G10)</span>
+                  <span><i class="bi bi-clock me-1"></i>3:30 &ndash; 4:30 PM EDT</span>
+                </div>
+              </div>
+              <i class="bi bi-chevron-down ev-chevron"></i>
+            </div>
+            <div class="ev-body" id="ev3">
+              <p>The 2026 Commencement meeting will take place <strong>Wednesday May 6 at 3:30 PM</strong>. This will be a dry run of the show for both the morning and afternoon events on May 18.</p>
+              <div class="ev-sub">Agenda</div>
+              <ul style="font-size:.84rem;">
+                <li>What to communicate to your families about the day's activities</li>
+                <li>Procession order for the School of Art Diploma Ceremony in the YUAG sculpture garden</li>
+                <li>Being cleared for commencement and diploma issuance</li>
+                <li>Authorization process for archiving thesis material with the Haas Arts Library</li>
+                <li>Regalia &mdash; where/when to pick it up and how to wear it</li>
+                <li>Transitioning to a Yale.edu alumni account (by June 2027) and migrating your data</li>
+                <li>Staying in touch with the School as an alumnus/a</li>
+              </ul>
+              <p style="margin-top:.6rem;font-size:.84rem;"><i class="bi bi-laptop me-1" style="color:var(--accent);"></i><strong>Note:</strong> If possible, please bring a device to complete any remaining forms or surveys outstanding for your commencement clearance.</p>
+            </div>
+          </div>
+
+          <!-- Closing reception -->
+          <div class="ev-wrap">
+            <div class="ev-head" data-target="ev4">
+              <div class="ev-date date-red"><div class="day">06</div><div class="mo">May</div></div>
+              <div class="ev-info">
+                <h6>Closing Reception + Zine Launch &mdash; "Soft Landing" at 63 Audubon</h6>
+                <div class="meta">
+                  <span><i class="bi bi-geo-alt-fill me-1"></i>63 Audubon St.</span>
+                  <span><i class="bi bi-clock me-1"></i>5:00 &ndash; 7:00 PM EDT</span>
+                </div>
+              </div>
+              <i class="bi bi-chevron-down ev-chevron"></i>
+            </div>
+            <div class="ev-body" id="ev4">
+              <p>Join us for the closing reception of <em>Soft Landing</em> and the launch of the 63 Audubon Zine. Open to the public, this event celebrates the close of the Spring 2026 exhibition season.</p>
+              <p style="font-size:.83rem;">Gallery hours for the full run: Monday &ndash; Thursday, 2&ndash;6 PM.</p>
+            </div>
+          </div>
+
+          <!-- SoA Prom -->
+          <div class="ev-wrap">
+            <div class="ev-head" data-target="ev5">
+              <div class="ev-date date-green"><div class="day">06</div><div class="mo">May</div></div>
+              <div class="ev-info">
+                <h6>SoA PROM</h6>
+                <div class="meta">
+                  <span><i class="bi bi-geo-alt-fill me-1"></i>Partner's Cafe (upstairs), New Haven</span>
+                  <span><i class="bi bi-clock me-1"></i>8:00 PM &ndash; midnight</span>
+                </div>
+              </div>
+              <i class="bi bi-chevron-down ev-chevron"></i>
+            </div>
+            <div class="ev-body" id="ev5">
+              <p>Join us for the <strong>School of Art Prom</strong> at Partner's (upstairs), organized by the 2025&ndash;26 Student Reps!</p>
+              <div class="ev-sub">Important Info</div>
+              <ul style="font-size:.84rem;">
+                <li>Guest list at the door &mdash; <strong>RSVP to Taryn's calendar invite</strong> to be included in the drink ticket headcount.</li>
+                <li>Drink tickets for <strong>SoA MFA students only</strong>. Cash bar for plus ones.</li>
+                <li><strong>Prom Court</strong> for GD, PP, PH, and SC will be crowned at <strong>10:00 PM!</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 8-Ball Open -->
+          <div class="ev-wrap">
+            <div class="ev-head" data-target="ev6">
+              <div class="ev-date"><div class="day">07</div><div class="mo">May</div></div>
+              <div class="ev-info">
+                <h6>8-Ball Open</h6>
+                <div class="meta">
+                  <span><i class="bi bi-geo-alt-fill me-1"></i>Partner's Cafe DOWNSTAIRS, New Haven</span>
+                  <span><i class="bi bi-calendar-range me-1"></i>May 7&ndash;8</span>
+                  <span><i class="bi bi-clock me-1"></i>8:00 PM &ndash; 9:30 PM EDT</span>
+                </div>
+              </div>
+              <i class="bi bi-chevron-down ev-chevron"></i>
+            </div>
+            <div class="ev-body" id="ev6">
+              <p>Join us for the 8-Ball Open at Partner's Cafe Downstairs &mdash; <strong>Free Pool</strong> and a <strong>Cash Bar</strong>. A fun, relaxed end-of-year gathering for the SoA community spanning two nights.</p>
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <a href="https://www.art.yale.edu/calendar" class="btn btn-gold" target="_blank" rel="noopener">
+              <i class="bi bi-calendar3 me-2"></i>View Full Community Calendar
+            </a>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+          <div class="wiki-n mb-4">
+            <strong><i class="bi bi-info-circle me-1"></i>Wiki Notice</strong><br>
+            This website is an <strong>ongoing collaborative experiment</strong>. All SoA community members &mdash; graduate students, faculty, staff, and alums &mdash; can add and edit content.
+            <div class="mt-2">
+              <a href="https://www.art.yale.edu/login" class="btn btn-sm btn-gold mt-1" target="_blank"><i class="bi bi-pencil me-1"></i>Log in to Edit</a>
+            </div>
+          </div>
+          <div class="card-c mb-3">
+            <div class="cb">
+              <h5 style="font-size:1rem;"><i class="bi bi-mortarboard-fill me-2" style="color:var(--accent);"></i>MFA Programs</h5>
+              <ul class="list-unstyled mb-0" style="font-size:.88rem;margin-top:.6rem;">
+                <li class="py-1" style="border-bottom:1px solid var(--border);"><i class="bi bi-chevron-right me-2" style="color:var(--accent);font-size:.68rem;"></i>Graphic Design</li>
+                <li class="py-1" style="border-bottom:1px solid var(--border);"><i class="bi bi-chevron-right me-2" style="color:var(--accent);font-size:.68rem;"></i>Painting / Printmaking</li>
+                <li class="py-1" style="border-bottom:1px solid var(--border);"><i class="bi bi-chevron-right me-2" style="color:var(--accent);font-size:.68rem;"></i>Photography</li>
+                <li class="py-1"><i class="bi bi-chevron-right me-2" style="color:var(--accent);font-size:.68rem;"></i>Sculpture</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card-c">
+            <div class="cb">
+              <h5 style="font-size:.9rem;"><i class="bi bi-shield-check me-2" style="color:var(--a3);"></i>COVID-19 Updates</h5>
+              <p style="font-size:.82rem;color:var(--muted);margin:.4rem 0 .8rem;">For official information from the university:</p>
+              <a href="https://communications.yale.edu/covid-19-information" class="btn btn-sm btn-outline-secondary w-100" target="_blank" rel="noopener" style="font-size:.82rem;">Yale COVID-19 Website <i class="bi bi-arrow-up-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BULLETIN -->
+  <section id="bulletin" aria-labelledby="bul-t">
+    <div class="container">
+      <span class="stag"><i class="bi bi-pin-angle-fill me-1"></i>Community</span>
+      <h2 class="stitle" id="bul-t">Community Bulletin Board</h2>
+      <div class="sdiv"></div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="bcard h-100">
+            <div class="d-flex align-items-start gap-3 mb-3">
+              <div class="cicon ig2"><i class="bi bi-globe-americas"></i></div>
+              <div><h5>From the Yale Center for Environmental Justice</h5><small style="color:var(--muted);">Conference &bull; Call for Artists</small></div>
+            </div>
+            <p>The Yale Center for Environmental Justice is planning its <strong>fourth annual Global Environmental Justice Conference</strong>, focused on <em>"Environmental Joy"</em> &mdash; exploring how environmental and climate justice communities generate joy.</p>
+            <p>A <strong>juried art show</strong> is being planned to showcase works from artists around the world on the theme of Environmental Joy. Students and faculty interested in supporting the call for art are invited to reach out.</p>
+            <div class="p-3 mt-2" style="background:var(--bg-alt);border-radius:8px;font-size:.84rem;">
+              <i class="bi bi-envelope me-2" style="color:var(--a2);"></i>Contact: <a href="mailto:julia.simon@yale.edu">julia.simon@yale.edu</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="bcard g h-100">
+            <div class="d-flex align-items-start gap-3 mb-3">
+              <div class="cicon ig"><i class="bi bi-briefcase-fill"></i></div>
+              <div><h5>Faculty/Alumni: Post Art Apprenticeship &amp; Internship Opportunities</h5><small style="color:var(--muted);">Yale Arts Apprenticeship Program</small></div>
+            </div>
+            <p>The <strong>Yale Arts Apprenticeship Program</strong> connects Yale undergraduates &mdash; particularly those on financial aid &mdash; with professional arts practitioners through Yale's Summer Experience Award (SEA) model.</p>
+            <div style="font-size:.84rem;"><strong>Eligibility:</strong>
+              <ul style="color:var(--muted);margin-top:.4rem;">
+                <li>At least <strong>30 hrs/week</strong> for <strong>8 weeks</strong> over summer</li>
+                <li>Non-profit or individual Arts Practitioner only</li>
+                <li>Independent projects and research may comprise much of the experience</li>
+              </ul>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mt-2">
+              <a href="https://ocs.yale.edu/channels/arts-apprenticeship/" class="btn btn-sm btn-gold" target="_blank">More Info</a>
+              <a href="https://ocs.yale.edu/staff-list/#derek-i-webster" class="btn btn-sm btn-outline-secondary" target="_blank">Post a Job</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="bcard r h-100">
+            <div class="d-flex align-items-start gap-3 mb-3">
+              <div class="cicon ig3"><i class="bi bi-pin-map-fill"></i></div>
+              <div><h5>Mapping Public Art in New Haven</h5><small style="color:var(--muted);">ArtAround &mdash; Nonprofit Project</small></div>
+            </div>
+            <p>Hey everyone! I've been mapping public art in New Haven as part of my nonprofit project <strong>ArtAround</strong>. I'd love to invite you to join me, or just check it out and see what you think.</p>
+            <div class="d-flex gap-2 flex-wrap mt-2">
+              <a href="https://map.artaround.org/?city=New%20Haven" class="btn btn-sm btn-gold" target="_blank">New Haven Map</a>
+              <a href="https://artaround.org/" class="btn btn-sm btn-outline-secondary" target="_blank">ArtAround Homepage</a>
+            </div>
+            <p class="mt-3 mb-0" style="font-size:.84rem;color:var(--muted);">&hearts; Lindsey</p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="bcard h-100 d-flex flex-column justify-content-center" style="border-left-color:var(--muted);border-style:dashed;text-align:center;">
+            <i class="bi bi-plus-circle" style="font-size:2.2rem;color:var(--muted);"></i>
+            <h5 class="mt-3" style="color:var(--muted);">Share Your Project</h5>
+            <p>All SoA community members are welcome to add their work or announcements here. Reach out to Lindsey Mancini for additional support.</p>
+            <div class="d-flex gap-2 justify-content-center flex-wrap">
+              <a href="https://www.art.yale.edu/art.yale.edu/homepage/edit/" class="btn btn-sm btn-outline-secondary" target="_blank">Add to Bulletin</a>
+              <a href="mailto:lindsey.mancini@yale.edu" class="btn btn-sm btn-outline-secondary">Contact Lindsey</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MFA PROGRAMS (React) -->
+  <section id="programs" aria-labelledby="prog-t" style="background:var(--bg);padding:4.5rem 0;">
+    <div class="container">
+      <span class="stag"><i class="bi bi-mortarboard-fill me-1"></i>Academics</span>
+      <h2 class="stitle" id="prog-t">MFA Programs</h2>
+      <div class="sdiv"></div>
+      <div id="react-programs-root"><div style="text-align:center;padding:2rem;color:var(--muted);font-size:.9rem;"><i class="bi bi-hourglass-split me-2"></i>Loading programs…</div></div>
+    </div>
+  </section>
+
+  <!-- CALENDARS -->
+  <section id="calendars" aria-labelledby="cal-t">
+    <div class="container">
+      <span class="stag"><i class="bi bi-calendar3 me-1"></i>Stay updated</span>
+      <h2 class="stitle" id="cal-t">Calendars &amp; Newsletters</h2>
+      <div class="sdiv"></div>
+      <div class="row g-4 mb-5">
+        <div class="col-md-4"><div class="cal-c"><span class="cal-dot" style="background:#e06050;"></span><h6>Public Calendar</h6><p>Events open to the general public &mdash; exhibitions, lectures, and community programming.</p><a href="https://www.art.yale.edu/public-events" class="btn btn-sm btn-gold" target="_blank">Open <i class="bi bi-arrow-up-right ms-1"></i></a></div></div>
+        <div class="col-md-4"><div class="cal-c"><span class="cal-dot" style="background:#4caf70;"></span><h6>SoA in the World</h6><p>Events and exhibitions hosted by, led by, or featuring members of the SoA community.</p><a href="https://www.art.yale.edu/soa-in-the-world" class="btn btn-sm btn-gold" target="_blank">Open <i class="bi bi-arrow-up-right ms-1"></i></a></div></div>
+        <div class="col-md-4"><div class="cal-c"><span class="cal-dot" style="background:#c8a227;"></span><h6>Community Calendar</h6><p>Events open <em>only</em> to the SoA community &mdash; internal meetings, critiques, and more.</p><a href="https://www.art.yale.edu/calendar" class="btn btn-sm btn-gold" target="_blank">Open <i class="bi bi-arrow-up-right ms-1"></i></a></div></div>
+        <div class="col-md-6"><div class="cal-c"><h6><i class="bi bi-calendar-date me-2" style="color:var(--accent);"></i>Academic Calendar</h6><p>Key academic dates, deadlines, critiques, and semester milestones.</p><a href="https://www.art.yale.edu/about/resources/academic-calendar" class="btn btn-sm btn-gold" target="_blank">Academic Calendar <i class="bi bi-arrow-up-right ms-1"></i></a></div></div>
+        <div class="col-md-6"><div class="cal-c"><h6><i class="bi bi-rss-fill me-2" style="color:var(--a3);"></i>Subscribe to Calendar</h6><p>Add the SoA community calendar directly to your calendar app via subscription link.</p><a href="https://www.art.yale.edu/calendar" class="btn btn-sm" style="background:var(--a3);color:#fff;border:none;border-radius:8px;font-weight:600;" target="_blank"><i class="bi bi-calendar-plus me-1"></i>Subscribe</a></div></div>
+      </div>
+      <div class="nl-banner">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <h4><i class="bi bi-envelope-paper me-2"></i>Get News from Yale School of Art</h4>
+            <p class="mb-3">Two newsletters published during the academic year:</p>
+            <div class="row g-3">
+              <div class="col-sm-6"><div class="nl-box"><strong>News From New Haven</strong><p>A public monthly newsletter about campus news and events.</p></div></div>
+              <div class="col-sm-6"><div class="nl-box"><strong>Week at SoA</strong><p>A community-only weekly email listing SoA and New Haven events.</p></div></div>
+            </div>
+          </div>
+          <div class="col-lg-5 text-lg-end">
+            <a href="http://eepurl.com/c4lFMn" class="btn btn-light btn-lg" target="_blank" rel="noopener" style="color:#1a3d28;font-weight:700;border-radius:10px;"><i class="bi bi-envelope-check me-2"></i>Sign Up for Newsletters</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="abt-t">
+    <div class="container">
+      <span class="stag"><i class="bi bi-building me-1"></i>The School</span>
+      <h2 class="stitle" id="abt-t">About Yale School of Art</h2>
+      <div class="sdiv"></div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3"><div class="card-c"><div class="cb"><div class="cicon ig"><i class="bi bi-info-circle-fill"></i></div><h5>About</h5><p style="font-size:.87rem;color:var(--muted);">Leadership, history, mission, and the School's place within Yale.</p><a href="https://www.art.yale.edu/about" class="btn btn-sm btn-gold mt-2" target="_blank">Learn more</a></div></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card-c"><div class="cb"><div class="cicon ig2"><i class="bi bi-pencil-fill"></i></div><h5>Apply</h5><p style="font-size:.87rem;color:var(--muted);">Requirements, deadlines, portfolio guidelines, and MFA application process.</p><a href="https://www.art.yale.edu/apply" class="btn btn-sm btn-gold mt-2" target="_blank">Apply now</a></div></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card-c"><div class="cb"><div class="cicon ig3"><i class="bi bi-image-fill"></i></div><h5>Exhibitions</h5><p style="font-size:.87rem;color:var(--muted);">Current and upcoming exhibitions from SoA students, faculty, and alumni.</p><a href="https://www.art.yale.edu/exhibitions" class="btn btn-sm btn-gold mt-2" target="_blank">See exhibitions</a></div></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card-c"><div class="cb"><div class="cicon ig"><i class="bi bi-book-fill"></i></div><h5>Publications</h5><p style="font-size:.87rem;color:var(--muted);">Catalogs, monographs, and other publications produced in association with SoA.</p><a href="https://www.art.yale.edu/publications" class="btn btn-sm btn-gold mt-2" target="_blank">Browse</a></div></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card-c"><div class="cb"><div class="cicon ig2"><i class="bi bi-newspaper"></i></div><h5>News</h5><p style="font-size:.87rem;color:var(--muted);">Announcements, press, and stories featuring the SoA community.</p><a href="https://www.art.yale.edu/news" class="btn btn-sm btn-gold mt-2" target="_blank">Read news</a></div></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card-c"><div class="cb"><div class="cicon ig3"><i class="bi bi-calendar-event-fill"></i></div><h5>Public Events</h5><p style="font-size:.87rem;color:var(--muted);">Lectures, panels, openings, and events open to the public.</p><a href="https://www.art.yale.edu/public-events" class="btn btn-sm btn-gold mt-2" target="_blank">See events</a></div></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card-c"><div class="cb"><div class="cicon ig"><i class="bi bi-heart-fill"></i></div><h5>Support SoA</h5><p style="font-size:.87rem;color:var(--muted);">Ways to give to, support, or engage with the Yale School of Art community.</p><a href="https://www.art.yale.edu/about/support-the-school" class="btn btn-sm btn-gold mt-2" target="_blank">Support</a></div></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card-c"><div class="cb"><div class="cicon ig2"><i class="bi bi-signpost-fill"></i></div><h5>Visiting</h5><p style="font-size:.87rem;color:var(--muted);">Directions, parking, campus maps, and visitor information for the School.</p><a href="https://www.art.yale.edu/about/visiting" class="btn btn-sm btn-gold mt-2" target="_blank">Plan visit</a></div></div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="fbrand mb-3"><em>Yale</em> School of Art</div>
+        <p>One of Yale's Graduate &amp; Professional Schools, conferring MFA degrees in Graphic Design, Painting/Printmaking, Photography, and Sculpture.</p>
+        <p style="font-family:'DM Mono',monospace;font-size:.77rem;">1156 Chapel Street, POB 208339<br>New Haven, Connecticut 06520-8339</p>
+        <div class="mt-3">
+          <a href="https://www.instagram.com/yaleschoolofart/" class="soc" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://www.facebook.com/YaleSchoolofArt/" class="soc" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="http://yaleart.org/youtube" class="soc" target="_blank" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="https://www.art.yale.edu/about/contact" class="soc" target="_blank" aria-label="Contact"><i class="bi bi-envelope-fill"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <ul class="list-unstyled flinks"><h6>Navigate</h6>
+          <li><a href="https://www.art.yale.edu/" target="_blank">Home</a></li>
+          <li><a href="https://www.art.yale.edu/about" target="_blank">About the School</a></li>
+          <li><a href="https://www.art.yale.edu/apply" target="_blank">Apply</a></li>
+          <li><a href="https://www.art.yale.edu/exhibitions" target="_blank">Exhibitions</a></li>
+          <li><a href="https://www.art.yale.edu/publications" target="_blank">Publications</a></li>
+          <li><a href="https://www.art.yale.edu/news" target="_blank">News</a></li>
+          <li><a href="https://www.art.yale.edu/public-events" target="_blank">Public Events</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <ul class="list-unstyled flinks"><h6>Community</h6>
+          <li><a href="https://www.art.yale.edu/about/people/current-students" target="_blank">Current Students</a></li>
+          <li><a href="https://www.art.yale.edu/about/people/faculty-and-staff" target="_blank">Faculty &amp; Staff</a></li>
+          <li><a href="https://www.art.yale.edu/courses" target="_blank">Courses</a></li>
+          <li><a href="https://www.art.yale.edu/about/facilities" target="_blank">Facilities</a></li>
+          <li><a href="https://www.art.yale.edu/opportunities" target="_blank">Opportunities</a></li>
+          <li><a href="https://www.art.yale.edu/resources" target="_blank">Resources</a></li>
+          <li><a href="https://www.art.yale.edu/sitemap" target="_blank">Sitemap</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <ul class="list-unstyled flinks"><h6>Calendars</h6>
+          <li><a href="https://www.art.yale.edu/public-events" target="_blank">Public Calendar</a></li>
+          <li><a href="https://www.art.yale.edu/soa-in-the-world" target="_blank">SoA in the World</a></li>
+          <li><a href="https://www.art.yale.edu/calendar" target="_blank">Community Calendar</a></li>
+          <li><a href="https://www.art.yale.edu/about/resources/academic-calendar" target="_blank">Academic Calendar</a></li>
+          <li><a href="http://eepurl.com/c4lFMn" target="_blank">Newsletter Sign-up</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <ul class="list-unstyled flinks"><h6>Info</h6>
+          <li><a href="https://www.art.yale.edu/about/contact" target="_blank">Contact</a></li>
+          <li><a href="https://www.art.yale.edu/about/visiting" target="_blank">Visiting</a></li>
+          <li><a href="https://www.art.yale.edu/about/support-the-school" target="_blank">Support SoA</a></li>
+          <li><a href="https://your.yale.edu/policies-procedures/policies/1605-web-accessibility-policy" target="_blank">Accessibility at Yale</a></li>
+          <li><a href="https://communications.yale.edu/covid-19-information" target="_blank">COVID-19 Info</a></li>
+          <li><a href="https://www.art.yale.edu/login" target="_blank">Log in (Wiki)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <small>&copy; 2026 Yale School of Art. Content is property of its various authors.</small>
+      <small>This site functions as a wiki &mdash; community members may add and edit content per Yale University policy.</small>
+      <small class="fcredit">Redesigned by <strong>Bernardo Barreto</strong></small>
+    </div>
+  </div>
+</footer>
+
+<button id="up" aria-label="Back to top" title="Back to top">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<script type="text/babel">
+  // React MFA Programs Component — data loaded from programs.json
+  const { useState, useEffect } = React;
+
+  function ProgramCard({ program, isActive, onClick }) {
+    return (
+      <div
+        onClick={onClick}
+        style={{
+          background: 'var(--bg-card)',
+          border: `2px solid ${isActive ? program.color : 'var(--border)'}`,
+          borderRadius: 'var(--r)',
+          padding: '1.4rem',
+          cursor: 'pointer',
+          transition: 'all .22s',
+          transform: isActive ? 'translateY(-4px)' : 'none',
+          boxShadow: isActive ? `0 8px 28px ${program.color}33` : 'var(--shadow)',
+          height: '100%',
+        }}
+      >
+        <div style={{
+          width: 46, height: 46, borderRadius: 10,
+          background: program.color + '22',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          marginBottom: '.8rem',
+        }}>
+          <i className={`bi ${program.icon}`} style={{ color: program.color, fontSize: '1.2rem' }}></i>
+        </div>
+        <h5 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1rem', fontWeight: 700, marginBottom: '.3rem', color: 'var(--text)' }}>
+          {program.name}
+        </h5>
+        <div style={{ display: 'flex', gap: '.5rem', flexWrap: 'wrap', marginBottom: '.55rem' }}>
+          <span style={{ fontSize: '.72rem', background: program.color + '20', color: program.color, borderRadius: 4, padding: '.15rem .45rem', fontWeight: 600 }}>
+            {program.duration}
+          </span>
+          <span style={{ fontSize: '.72rem', background: 'var(--bg-alt)', color: 'var(--muted)', borderRadius: 4, padding: '.15rem .45rem' }}>
+            {program.seats} seats
+          </span>
+        </div>
+        <div style={{ color: 'var(--muted)', fontSize: '.8rem', lineHeight: 1.55 }}>
+          {program.description.substring(0, 90)}…
+        </div>
+        {isActive && (
+          <div style={{ marginTop: '1rem', borderTop: '1px solid var(--border)', paddingTop: '.75rem' }}>
+            <div style={{ fontSize: '.7rem', fontFamily: "'DM Mono', monospace", letterSpacing: '.08em', color: program.color, textTransform: 'uppercase', marginBottom: '.5rem' }}>Highlights</div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.3rem' }}>
+              {program.highlights.map(h => (
+                <span key={h} style={{ fontSize: '.76rem', background: 'var(--bg-alt)', border: '1px solid var(--border)', borderRadius: 50, padding: '.2rem .65rem', color: 'var(--text)' }}>
+                  {h}
+                </span>
+              ))}
+            </div>
+            <a
+              href={program.url}
+              target="_blank"
+              rel="noopener"
+              onClick={e => e.stopPropagation()}
+              style={{
+                display: 'inline-block', marginTop: '.75rem',
+                background: program.color, color: '#111',
+                borderRadius: 8, padding: '.4rem 1rem',
+                fontSize: '.8rem', fontWeight: 700, textDecoration: 'none',
+              }}
+            >
+              Learn more <i className="bi bi-arrow-up-right ms-1"></i>
+            </a>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  function MFAPrograms() {
+    const [programs, setPrograms] = useState([]);
+    const [active, setActive] = useState(null);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+      fetch('programs.json')
+        .then(r => r.json())
+        .then(data => {
+          setPrograms(data.programs);
+          setActive(data.programs[0].id);
+        })
+        .catch(() => setError('Could not load programs data.'));
+    }, []);
+
+    if (error) return <p style={{ color: 'var(--muted)', fontSize: '.88rem' }}>{error}</p>;
+    if (!programs.length) return null;
+
+    return (
+      <div>
+        <p style={{ color: 'var(--muted)', fontSize: '.9rem', marginBottom: '1.8rem', maxWidth: 560 }}>
+          Yale School of Art confers MFA degrees across four disciplines. Click any program to see details.
+        </p>
+        <div className="row g-3">
+          {programs.map(p => (
+            <div className="col-sm-6 col-lg-3" key={p.id}>
+              <ProgramCard
+                program={p}
+                isActive={active === p.id}
+                onClick={() => setActive(active === p.id ? null : p.id)}
+              />
+            </div>
+          ))}
+        </div>
+        <p style={{ fontSize: '.72rem', color: 'var(--muted)', marginTop: '1.2rem', fontFamily: "'DM Mono', monospace" }}>
+          Data sourced from <code>programs.json</code> · Rendered with React 18
+        </p>
+      </div>
+    );
+  }
+
+  const root = ReactDOM.createRoot(document.getElementById('react-programs-root'));
+  root.render(<MFAPrograms />);
+</script>
+<script>
+  /* Theme pill */
+  const html = document.documentElement;
+  const bL = document.getElementById('btnLight');
+  const bD = document.getElementById('btnDark');
+  function setTheme(t) {
+    html.setAttribute('data-theme', t);
+    bL.classList.toggle('active', t === 'light');
+    bD.classList.toggle('active', t === 'dark');
+  }
+  bL.addEventListener('click', () => setTheme('light'));
+  bD.addEventListener('click', () => setTheme('dark'));
+
+  /* A11y */
+  const body = document.body;
+  function tog(id, cls) {
+    body.classList.toggle(cls);
+    document.getElementById(id).classList.toggle('on');
+  }
+  document.getElementById('bHC').addEventListener('click', () => tog('bHC','hc'));
+  const htmlEl = document.documentElement;
+  document.getElementById('bLg').addEventListener('click', () => { htmlEl.classList.remove('txl'); htmlEl.classList.add('tlg'); document.getElementById('bLg').classList.add('on'); document.getElementById('bXl').classList.remove('on'); document.getElementById('bRs').classList.remove('on'); });
+  document.getElementById('bXl').addEventListener('click', () => { htmlEl.classList.remove('tlg'); htmlEl.classList.add('txl'); document.getElementById('bXl').classList.add('on'); document.getElementById('bLg').classList.remove('on'); document.getElementById('bRs').classList.remove('on'); });
+  document.getElementById('bRs').addEventListener('click', () => { htmlEl.classList.remove('tlg','txl'); document.getElementById('bRs').classList.add('on'); document.getElementById('bLg').classList.remove('on'); document.getElementById('bXl').classList.remove('on'); });
+  document.getElementById('bMo').addEventListener('click', () => tog('bMo','nomotion'));
+
+  /* Accordion */
+  document.querySelectorAll('.ev-head').forEach(head => {
+    head.addEventListener('click', () => {
+      const tid = head.dataset.target;
+      const panel = document.getElementById(tid);
+      const isOpen = head.classList.contains('open');
+      document.querySelectorAll('.ev-head').forEach(h => h.classList.remove('open'));
+      document.querySelectorAll('.ev-body').forEach(b => b.classList.remove('show'));
+      if (!isOpen) { head.classList.add('open'); panel.classList.add('show'); }
+    });
+  });
+
+  /* Scroll top */
+  const up = document.getElementById('up');
+  window.addEventListener('scroll', () => up.classList.toggle('vis', scrollY > 380));
+  up.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
